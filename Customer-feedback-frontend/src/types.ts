@@ -1,0 +1,2 @@
+export type User={name:string;email:string;role:'USER'|'ADMIN';token:string};
+export type Feedback={id:number;userId:number;userName:string;userEmail:string;message:string;rating:number;createdAt:string;updatedAt:string};
