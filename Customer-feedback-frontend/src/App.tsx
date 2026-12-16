@@ -247,6 +247,7 @@ function UserFeedback() {
 }
 function AdminDashboard() {
   const [items, setItems] = useState<Feedback[]>([]),
+    [viewing, setViewing] = useState<Feedback | null>(null),
     [editing, setEditing] = useState<Feedback | null>(null),
     [message, setMessage] = useState(""),
     [rating, setRating] = useState(5),
@@ -263,6 +264,7 @@ function AdminDashboard() {
     load();
   }, []);
   function startEdit(f: Feedback) {
+    setViewing(null);
     setEditing(f);
     setMessage(f.message);
     setRating(f.rating);
@@ -330,6 +332,42 @@ function AdminDashboard() {
           </form>
         </div>
       )}
+      {viewing && (
+        <div className="card feedback-details">
+          <div className="card-heading">
+            <h2>Feedback details</h2>
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => setViewing(null)}
+            >
+              Close
+            </button>
+          </div>
+          <dl>
+            <div>
+              <dt>ID</dt>
+              <dd>{viewing.id}</dd>
+            </div>
+            <div>
+              <dt>Submitted by</dt>
+              <dd>{viewing.userName} ({viewing.userEmail})</dd>
+            </div>
+            <div>
+              <dt>Rating</dt>
+              <dd>{viewing.rating}/5</dd>
+            </div>
+            <div>
+              <dt>Date</dt>
+              <dd>{new Date(viewing.updatedAt).toLocaleString()}</dd>
+            </div>
+            <div className="details-message">
+              <dt>Feedback</dt>
+              <dd>{viewing.message}</dd>
+            </div>
+          </dl>
+        </div>
+      )}
       <div className="card">
         <h2>All feedback ({items.length})</h2>
         {items.length === 0 ? (
@@ -339,24 +377,25 @@ function AdminDashboard() {
             <table>
               <thead>
                 <tr>
-                  <th>User</th>
-                  <th>Email</th>
-                  <th>Rating</th>
+                  <th>ID</th>
                   <th>Feedback</th>
-                  <th>Updated</th>
+                  <th>Date</th>
                   <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {items.map((f) => (
                   <tr key={f.id}>
-                    <td>{f.userName}</td>
-                    <td>{f.userEmail}</td>
-                    <td>{f.rating}/5</td>
+                    <td>{f.id}</td>
                     <td className="message">{f.message}</td>
                     <td>{new Date(f.updatedAt).toLocaleString()}</td>
-                    <td>
-                      <button onClick={() => startEdit(f)}>Edit</button>{" "}
+                    <td className="actions">
+                      <button type="button" onClick={() => setViewing(f)}>
+                        View
+                      </button>
+                      <button type="button" onClick={() => startEdit(f)}>
+                        Edit
+                      </button>
                       <button className="danger" onClick={() => remove(f.id)}>
                         Delete
                       </button>
