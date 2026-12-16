@@ -2,7 +2,7 @@
 
 A full-stack web application built with **React** and **Java Spring Boot** that allows users to submit, view, and manage customer feedback.
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 **Frontend:**
 * React
@@ -17,7 +17,7 @@ A full-stack web application built with **React** and **Java Spring Boot** that 
 
 ---
 
-## ✨ Features
+##  Features
 
 * Submit customer feedback with ratings and comments
 * View a list of all submitted feedback
@@ -26,7 +26,7 @@ A full-stack web application built with **React** and **Java Spring Boot** that 
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 * Node.js (v18+) and npm
@@ -79,7 +79,7 @@ A full-stack web application built with **React** and **Java Spring Boot** that 
 
 ---
 
-## 🔌 API Endpoints
+##  API Endpoints
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
@@ -90,7 +90,7 @@ A full-stack web application built with **React** and **Java Spring Boot** that 
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```text
 customer-feedback-app/
@@ -104,6 +104,6 @@ customer-feedback-app/
 └── README.md
 ```
 
-## 📄 License
+##  License
 
 This project is open-source and available under the [MIT License](LICENSE).
